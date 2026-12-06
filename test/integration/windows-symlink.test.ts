@@ -56,8 +56,7 @@ function cleanup() {
 const suite = isWindows ? describe : describe.skip;
 
 suite('windows symlink', () => {
-  before(function (done) {
-    this.timeout(120000); // Allow time for Node installation
+  before((done) => {
     cleanup();
 
     // Create temp directory structure
@@ -108,9 +107,7 @@ suite('windows symlink', () => {
     cleanup();
   });
 
-  it('should run command with correct Node version despite symlinked node.exe', function (done) {
-    this.timeout(120000);
-
+  it('should run command with correct Node version despite symlinked node.exe', (done) => {
     const symlinkDir = path.join(TMP_DIR, 'nodejs');
     const cmdPath = path.join(symlinkDir, 'print-node-version.cmd');
 
