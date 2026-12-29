@@ -110,7 +110,7 @@ describe('callback', () => {
     });
 
     it('>=8', (done) => {
-      versionUse('>=8', NODE, ['--version'], { range: 'major,even', ...OPTIONS } as unknown as UseOptions, (err, results) => {
+      versionUse('>=8', NODE, ['--version'], { range: 'major,lts', ...OPTIONS } as unknown as UseOptions, (err, results) => {
         if (err) return done(err);
         if (!results) return done(new Error('missing results'));
         assert.ok(results.length > 0);

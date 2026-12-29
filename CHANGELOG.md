@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.7.0] - 2026-12-29
+
+### Changed
+
+- The default range is now `major,lts`: the newest release of every long-term line. Today that is the same list as before (0.8, 0.10, 0.12, then 4 through 26), and it includes Node 27 and later as Node adds them. An explicit `--range` is unchanged.
+
 ## [2.6.2] - 2026-11-18
 
 ### Fixed

@@ -58,7 +58,7 @@
     "homedir-polyfill": "^1.0.3",
     "install-module-linked-compat": "^1.0.0",
     "mkdirp-classic": "^0.5.2",
-    "node-resolve-versions": "^1.6.0",
+    "node-resolve-versions": "^1.6.5",
     "node-version-install": "^1.0.5",
     "node-version-utils": "^1.0.2",
     "queue-cb": "^1.0.0",

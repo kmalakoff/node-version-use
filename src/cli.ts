@@ -41,7 +41,7 @@ function printHelp(name: string): void {
   console.log('  -v, --version      Print version number');
   console.log('  -h, --help         Print this help message');
   console.log('  -r, --range        Range type (major, minor, patch) with filters (lts, even, odd)');
-  console.log('                     Default: major,even');
+  console.log('                     Default: major,lts (newest release of every long-term line)');
   console.log('  -d, --desc         Sort versions in descending order');
   console.log('  -e, --expanded     Use expanded version format');
   console.log('  -s, --streaming    Enable streaming output');
@@ -58,7 +58,7 @@ function printHelp(name: string): void {
 export default (argv: string[], name: string): void => {
   const options = getopts(argv, {
     alias: { range: 'r', desc: 'd', expanded: 'e', streaming: 's', silent: 'si', version: 'v', help: 'h' },
-    default: { range: 'major,even', interactive: true },
+    default: { range: 'major,lts', interactive: true },
     boolean: ['silent', 'desc', 'expanded', 'streaming', 'interactive', 'version', 'help'],
     stopEarly: true,
   });
