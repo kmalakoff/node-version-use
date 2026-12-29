@@ -1,3 +1,7 @@
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const isCJS = typeof require !== 'undefined' && require !== global.require;
+
 // deferred: each subcommand's own dependencies must not load for a subcommand that isn't invoked.
 // require() cannot load these ESM siblings below Node 20.19 (require(esm)), so the ESM half needs
 // a real dynamic import per command; the CJS half's siblings are genuine CommonJS, so a plain
@@ -16,7 +20,7 @@ const commandModules: Record<string, string> = {
 type CommandFn = (args: string[]) => void;
 
 function loadCommand(specifier: string, callback: (err: Error | null, cmd?: CommandFn) => void): void {
-  if (typeof require === 'undefined') {
+  if (!isCJS) {
     import(specifier).then((mod) => callback(null, mod.default || mod)).catch((err) => callback(err instanceof Error ? err : new Error(String(err))));
   } else {
     try {

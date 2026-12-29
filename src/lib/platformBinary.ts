@@ -2,7 +2,9 @@ import cpuArch from 'cpu-arch';
 import Module from 'module';
 import path from 'path';
 
-const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
 
 // The binary is a Go shim that has to match the machine, not the node running nvu: an old node on
 // Windows x64 reports ia32 while npm installed the x64 package. The run arch is tried first, then the machine's.

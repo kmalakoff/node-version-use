@@ -2,7 +2,7 @@
  * Binary integration tests
  *
  * These tests verify the Go binary works correctly with the CLI.
- * Tests are skipped if binaries aren't built (Go not available).
+ * Fails when the binary is not built: run `npm run build:binary` (needs Go).
  */
 import assert from 'assert';
 import spawn from 'cross-spawn-cb';
@@ -48,12 +48,8 @@ function createFakeNodeVersion(version: string): void {
 }
 
 describe('binary', () => {
-  before(function () {
-    if (!hasTestBinaries()) {
-      console.log('Binaries not found. Run: npm run build:binary (requires Go)');
-      this.skip();
-      return;
-    }
+  before(() => {
+    assert.ok(hasTestBinaries(), 'nvu binary not built: run npm run build:binary');
 
     // Clean and create test directory
     if (fs.existsSync(TMP_DIR)) rmRecursive(TMP_DIR);

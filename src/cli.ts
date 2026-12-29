@@ -7,8 +7,11 @@ import url from 'url';
 import { isCommand, runCommand } from './commands/index.ts';
 import type { UseError, UseOptions, UseResult } from './types.ts';
 
-const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
-const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
+// `node -e`, `node -p` and stdin scripts define require and __filename as globals, so a typeof check alone
+// sends the ESM build down the CJS branch there; only the CJS build has module-scoped bindings that differ from the globals.
+const isCJS = typeof require !== 'undefined' && require !== global.require;
+const _require = typeof require !== 'undefined' && require !== global.require ? require : Module.createRequire(import.meta.url);
+const __dirname = path.dirname(typeof __filename !== 'undefined' && __filename !== global.__filename ? __filename : url.fileURLToPath(import.meta.url));
 
 const ERROR_CODE = 13;
 
@@ -135,7 +138,7 @@ export default (argv: string[], name: string): void => {
 type RunFn = (versionExpression: string, command: string, args: string[], options: UseOptions, callback: (err?: UseError | Error, results?: UseResult[]) => void) => void;
 
 function loadIndex(callback: (err: Error | null, run?: RunFn) => void): void {
-  if (typeof require === 'undefined') {
+  if (!isCJS) {
     import('./index.js').then((mod) => callback(null, mod.default || mod)).catch((err) => callback(err instanceof Error ? err : new Error(String(err))));
   } else {
     try {

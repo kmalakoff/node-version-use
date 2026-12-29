@@ -25,12 +25,8 @@ const OPTIONS = {
 };
 
 describe('commands', () => {
-  before(function () {
-    if (!hasTestBinaries()) {
-      console.log('Binaries not found. Run: npm run build:binary (requires Go)');
-      this.skip();
-      return;
-    }
+  before(() => {
+    assert.ok(hasTestBinaries(), 'nvu binary not built: run npm run build:binary');
 
     if (fs.existsSync(TMP_DIR)) rmRecursive(TMP_DIR);
     mkdirRecursive(TMP_DIR);
