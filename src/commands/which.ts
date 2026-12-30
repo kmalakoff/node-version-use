@@ -2,8 +2,8 @@ import exit from 'exit-compat';
 import fs from 'fs';
 import path from 'path';
 import { storagePath } from '../constants.ts';
-import { findInstalledVersions } from '../lib/findInstalledVersions.ts';
-import { resolveSystemBinary } from '../lib/resolveSystemBinary.ts';
+import { findInstalledVersions } from '../lib/find-installed-versions.ts';
+import { resolveSystemBinary } from '../lib/resolve-system-binary.ts';
 
 /**
  * nvu which

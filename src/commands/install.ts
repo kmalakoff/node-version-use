@@ -1,7 +1,7 @@
 import exit from 'exit-compat';
 import path from 'path';
 import { storagePath } from '../constants.ts';
-import loadNodeVersionInstall from '../lib/loadNodeVersionInstall.ts';
+import loadNodeVersionInstall from '../lib/load-node-version-install.ts';
 
 /**
  * nvu install <version>

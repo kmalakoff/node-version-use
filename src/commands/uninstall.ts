@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { rmSync } from '../compat.ts';
 import { storagePath } from '../constants.ts';
-import { findInstalledVersions, getAllInstalledVersions } from '../lib/findInstalledVersions.ts';
+import { findInstalledVersions, getAllInstalledVersions } from '../lib/find-installed-versions.ts';
 
 /**
  * nvu uninstall <version>

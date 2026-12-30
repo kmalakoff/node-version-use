@@ -5,12 +5,12 @@ import assert from 'assert';
 import fs from 'fs';
 import { safeRm } from 'fs-remove-compat';
 import isVersion from 'is-version';
-import versionUse, { type UseOptions } from 'node-version-use';
+import versionUse from 'node-version-use';
 import path from 'path';
 import url from 'url';
 import { mkdirRecursive } from '../lib/compat.ts';
 import { CACHE_PATH } from '../lib/constants.ts';
-import getLines from '../lib/getLines.ts';
+import getLines from '../lib/get-lines.ts';
 
 const isWindows = process.platform === 'win32' || /^(msys|cygwin)$/.test(process.env.OSTYPE ?? '');
 const NODE = isWindows ? 'node.exe' : 'node';
@@ -110,7 +110,7 @@ describe('callback', () => {
     });
 
     it('>=8', (done) => {
-      versionUse('>=8', NODE, ['--version'], { range: 'major,lts', ...OPTIONS } as unknown as UseOptions, (err, results) => {
+      versionUse('>=8', NODE, ['--version'], { range: 'major,lts', ...OPTIONS }, (err, results) => {
         if (err) return done(err);
         if (!results) return done(new Error('missing results'));
         assert.ok(results.length > 0);

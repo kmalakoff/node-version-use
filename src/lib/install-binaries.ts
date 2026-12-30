@@ -4,7 +4,7 @@ import path from 'path';
 import tempSuffix from 'temp-suffix';
 import { mkdirpSync, stringEndsWith } from '../compat.ts';
 import { storagePath } from '../constants.ts';
-import { resolvePlatformBinary } from './platformBinary.ts';
+import { resolvePlatformBinary } from './platform-binary.ts';
 
 const isWindows = process.platform === 'win32' || /^(msys|cygwin)$/.test(process.env.OSTYPE ?? '');
 const ext = isWindows ? '.exe' : '';

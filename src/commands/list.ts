@@ -3,7 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { readdirWithTypes } from '../compat.ts';
 import { storagePath } from '../constants.ts';
-import compareVersions from '../lib/compareVersions.ts';
+import compareVersions from '../lib/compare-versions.ts';
 
 /**
  * nvu list

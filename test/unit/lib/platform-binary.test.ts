@@ -4,12 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import url from 'url';
 
-import { platformPackageName, resolvePlatformBinary } from '../../../src/lib/platformBinary.ts';
+import { platformPackageName, resolvePlatformBinary } from '../../../src/lib/platform-binary.ts';
 
 const __dirname = path.dirname(typeof __filename !== 'undefined' ? __filename : url.fileURLToPath(import.meta.url));
 const pkg = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', '..', 'package.json'), 'utf8'));
 
-describe('lib/platformBinary', () => {
+describe('lib/platform-binary', () => {
   it('names a package the parent declares', () => {
     assert.ok(pkg.optionalDependencies[platformPackageName], `${platformPackageName} is not an optionalDependency of node-version-use`);
   });

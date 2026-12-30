@@ -10,8 +10,8 @@ import spawnStreaming from 'spawn-streaming';
 import { createSession, formatArguments } from 'spawn-term';
 import { objectAssign, stringEndsWith } from './compat.ts';
 import { storagePath } from './constants.ts';
-import loadNodeVersionInstall from './lib/loadNodeVersionInstall.ts';
-import { getPathWithoutNvuBin, resolveSystemBinary } from './lib/resolveSystemBinary.ts';
+import loadNodeVersionInstall from './lib/load-node-version-install.ts';
+import { getPathWithoutNvuBin, resolveSystemBinary } from './lib/resolve-system-binary.ts';
 
 import type { Options, UseCallback, UseOptions, UseResult } from './types.ts';
 

@@ -9,6 +9,7 @@ import Module from 'module';
 import os from 'os';
 import path from 'path';
 import url from 'url';
+import { getPathWithoutNvuBin } from '../../src/lib/resolve-system-binary.ts';
 
 // Use existing require in CJS, or createRequire in ESM (Node 12.2+)
 const _require = typeof require === 'undefined' ? Module.createRequire(import.meta.url) : require;
@@ -116,10 +117,10 @@ export function hasTestBinaries(): boolean {
 }
 
 /**
- * Get the PATH the binary suites spawn with: this node and nothing else.
- * The shims are addressed by absolute path, and leaving the real PATH out keeps a
- * developer's own ~/.nvu/bin from answering instead of the freshly built binary.
+ * Get the PATH the binary suites spawn with: this node's folder, then the inherited entries.
+ * ~/.nvu/bin and ~/.nvu/installed are removed so a developer's own nvu never answers for the built binary.
  */
 export function getTestBinaryPath(): string {
-  return path.dirname(process.execPath);
+  const delimiter = path.delimiter || (isWindows ? ';' : ':'); // no path.delimiter on Node 0.8
+  return [path.dirname(process.execPath), getPathWithoutNvuBin()].join(delimiter);
 }

@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import { parseArgs } from 'util';
-import { inspectPins, platformNames, readPackage, readPlatforms, root } from './lib/binaryVersion.mjs';
+import { inspectPins, platformNames, readPackage, readPlatforms, root } from './lib/binary-version.mjs';
 
 const { values } = parseArgs({ options: { 'set-version': { type: 'string' } } });
 

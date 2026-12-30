@@ -2,7 +2,7 @@ import exit from 'exit-compat';
 import getopts from 'getopts-compat';
 import path from 'path';
 import { storagePath } from '../constants.ts';
-import { installBinaries, printInstructions, syncAllShims } from '../lib/installBinaries.ts';
+import { installBinaries, printInstructions, syncAllShims } from '../lib/install-binaries.ts';
 
 /**
  * nvu setup [--force]

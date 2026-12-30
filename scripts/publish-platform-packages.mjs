@@ -15,7 +15,7 @@ import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { parseArgs } from 'util';
-import { readPackage, readPlatforms, requireBinaryVersion, root } from './lib/binaryVersion.mjs';
+import { readPackage, readPlatforms, requireBinaryVersion, root } from './lib/binary-version.mjs';
 
 const outDir = path.join(root, '.tmp', 'npm');
 

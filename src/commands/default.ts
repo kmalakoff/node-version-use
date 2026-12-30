@@ -3,9 +3,9 @@ import fs from 'fs';
 import path from 'path';
 import { mkdirpSync } from '../compat.ts';
 import { storagePath } from '../constants.ts';
-import { findInstalledVersions } from '../lib/findInstalledVersions.ts';
-import { syncAllShims } from '../lib/installBinaries.ts';
-import loadNodeVersionInstall from '../lib/loadNodeVersionInstall.ts';
+import { findInstalledVersions } from '../lib/find-installed-versions.ts';
+import { syncAllShims } from '../lib/install-binaries.ts';
+import loadNodeVersionInstall from '../lib/load-node-version-install.ts';
 
 /**
  * nvu default [version]

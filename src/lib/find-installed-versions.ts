@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { readdirWithTypes } from '../compat.ts';
-import compareVersions from './compareVersions.ts';
+import compareVersions from './compare-versions.ts';
 
 /**
  * Find all installed versions matching the given version string

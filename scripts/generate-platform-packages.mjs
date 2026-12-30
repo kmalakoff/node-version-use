@@ -13,7 +13,7 @@
 
 import fs from 'fs';
 import path from 'path';
-import { packageName, readPackage, readPlatforms, requireBinaryVersion, root } from './lib/binaryVersion.mjs';
+import { packageName, readPackage, readPlatforms, requireBinaryVersion, root } from './lib/binary-version.mjs';
 
 const buildDir = path.join(root, 'binary', 'build');
 const outDir = path.join(root, '.tmp', 'npm');
